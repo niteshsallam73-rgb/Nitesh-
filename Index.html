@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nitesh Portfolio</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* Animated Background */
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+      radial-gradient(circle at 20% 20%, rgba(255,140,0,0.25), transparent 20%),
+      radial-gradient(circle at 80% 80%, rgba(255,0,0,0.2), transparent 20%),
+      radial-gradient(circle at 50% 50%, rgba(255,255,0,0.08), transparent 30%);
+      z-index:-1;
+      animation:bgmove 8s infinite alternate;
+    }
+
+    @keyframes bgmove{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.1);
+      }
+    }
+
+    header{
+      width:100%;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.5);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      color:#ff9800;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:25px;
+      transition:0.3s;
+      font-size:18px;
+    }
+
+    nav a:hover{
+      color:#ff9800;
+    }
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:120px 10% 50px;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:#ff9800;
+    }
+
+    .hero-text p{
+      color:#ccc;
+      line-height:1.8;
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:15px 35px;
+      background:#ff9800;
+      border:none;
+      border-radius:40px;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      font-size:18px;
+      box-shadow:0 0 20px #ff9800;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:white;
+    }
+
+    .hero-img{
+      flex:1;
+      min-width:300px;
+      text-align:center;
+    }
+
+    .hero-img img{
+      width:100%;
+      max-width:500px;
+      border-radius:20px;
+      box-shadow:0 0 40px rgba(255,140,0,0.7);
+      animation:float 3s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      font-size:50px;
+      margin-bottom:50px;
+      color:#ff9800;
+      text-align:center;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:20px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(8px);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 20px rgba(255,140,0,0.5);
+    }
+
+    .card h2{
+      color:#ff9800;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#ccc;
+      line-height:1.7;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:40px;
+      margin-top:50px;
+    }
+
+    .stat-box{
+      background:#111;
+      padding:30px;
+      width:220px;
+      text-align:center;
+      border-radius:20px;
+      box-shadow:0 0 20px rgba(255,140,0,0.3);
+    }
+
+    .stat-box h1{
+      font-size:45px;
+      color:#ff9800;
+    }
+
+    .stat-box p{
+      margin-top:10px;
+      color:#bbb;
+    }
+
+    .timeline{
+      margin-top:60px;
+    }
+
+    .timeline-item{
+      margin-bottom:40px;
+      border-left:4px solid #ff9800;
+      padding-left:20px;
+    }
+
+    .timeline-item h3{
+      color:#ff9800;
+      margin-bottom:10px;
+    }
+
+    footer{
+      padding:40px;
+      text-align:center;
+      background:black;
+      margin-top:50px;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer p{
+      color:#aaa;
+    }
+
+    .glow{
+      color:#ff9800;
+      text-shadow:0 0 10px #ff9800;
+    }
+
+    @media(max-width:768px){
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .section-title{
+        font-size:35px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Nitesh.</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Skills</a>
+      <a href="#">Projects</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>
+        मैं हूँ <span>Nitesh</span><br>
+        Content Creator & Future Entrepreneur
+      </h1>
+
+      <p>
+        मैं Trending Content, YouTube Analysis, AI Design,
+        Editing और Creative Portfolio Websites बनाता हूँ।
+        मेरा Goal है Future में बड़ा Digital Brand बनाना।
+      </p>
+
+      <button class="btn">Explore More</button>
+    </div>
+
+    <div class="hero-img">
+      <img src="myphoto.jpg" alt="My Photo">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section">
+
+    <h1 class="section-title">About Me</h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>🔥 Trending Content</h2>
+        <p>
+          मैं ऐसे Videos और Thumbnails बनाता हूँ जो
+          Audience का Attention तुरंत पकड़ लें।
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>🎨 Creative Editing</h2>
+        <p>
+          Photoshop Style Editing, AI Images और
+          Professional Thumbnail Design मेरा Passion है।
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>🚀 Future Goals</h2>
+        <p>
+          मेरा सपना है एक बड़ा Digital Brand और
+          AI Based Business बनाना।
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="section">
+
+    <h1 class="section-title">My Journey</h1>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h1>50+</h1>
+        <p>Creative Designs</p>
+      </div>
+
+      <div class="stat-box">
+        <h1>100+</h1>
+        <p>Ideas Generated</p>
+      </div>
+
+      <div class="stat-box">
+        <h1>2026</h1>
+        <p>Future Vision</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TIMELINE -->
+
+  <section class="section">
+
+    <h1 class="section-title">Career Timeline</h1>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>2024 - Started Editing</h3>
+        <p>
+          मैंने Mobile Editing और AI Thumbnail Design सीखना शुरू किया।
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2025 - Content Creation</h3>
+        <p>
+          YouTube और Instagram के लिए Creative Content बनाना शुरू किया।
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>2026 - Digital Brand</h3>
+        <p>
+          अपना खुद का बड़ा AI और Media Brand बनाने का Vision।
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="section">
+
+    <h1 class="section-title">Contact Me</h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>Email</h2>
+        <p>nitesh@example.com</p>
+      </div>
+
+      <div class="card">
+        <h2>Instagram</h2>
+        <p>@nitesh_official</p>
+      </div>
+
+      <div class="card">
+        <h2>YouTube</h2>
+        <p>Nitesh Future Channel</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      Designed By <span class="glow">Nitesh</span> | Future AI Creator 🚀
+    </p>
+  </footer>
+
+  <script>
+
+    // Button Animation
+
+    const btn = document.querySelector(".btn");
+
+    btn.addEventListener("click", () => {
+      alert("Welcome To Nitesh Portfolio 🚀");
+    });
+
+    // Scroll Animation
+
+    const cards = document.querySelectorAll(".card");
+
+    window.addEventListener("scroll", () => {
+
+      cards.forEach(card => {
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0px)";
+        }
+
+      });
+
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(50px)";
+      card.style.transition = "0.8s";
+    });
+
+  </script>
+
+</body>
+</html>
